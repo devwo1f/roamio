@@ -1,0 +1,24 @@
+{
+  "name": "roamio-web",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1",
+    "test": "playwright test"
+  },
+  "engines": { "node": ">=22.12.0" },
+  "dependencies": {
+    "@gradio/client": "2.9.0",
+    "dompurify": "^3.3.0",
+    "marked": "^17.0.0",
+    "@fontsource/dm-sans": "^5.2.0",
+    "@fontsource/cormorant-garamond": "^5.2.0"
+  },
+  "devDependencies": {
+    "vite": "8.4.1",
+    "@playwright/test": "^1.57.0"
+  }
+}

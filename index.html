@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#123d3a" />
+    <meta name="description" content="Meet Roamio, your thoughtful AI travel companion. Make room for better journeys with plans shaped around your budget, pace, and preferences." />
+    <title>Roamio — Travel at your own pace</title>
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to planner</a>
+    <div class="sidebar-shade" id="sidebar-shade"></div>
+    <aside class="sidebar" id="sidebar" aria-label="Your workspace">
+      <a class="brand" href="./" aria-label="Roamio home"><img src="./favicon.svg" alt="" width="41" height="41"/><span>roamio<span class="brand-dot">.</span></span></a>
+      <div class="sidebar-caption">A little direction. A lot of discovery.</div>
+      <button class="new-journey" id="new-journey"><span data-icon="plus"></span> New journey</button>
+      <div class="nav-label">YOUR WORKSPACE</div>
+      <button class="nav-item active" id="planner-nav"><span data-icon="compass"></span> Travel planner <span class="nav-dot"></span></button>
+      <button class="nav-item" id="guide-open"><span data-icon="book"></span> A quick guide</button>
+      <div class="history-heading"><span class="nav-label">RECENT JOURNEYS</span><button class="icon-button" id="clear-history" aria-label="Clear saved journeys" title="Clear saved journeys"><span data-icon="trash"></span></button></div>
+      <nav class="history" id="history" aria-label="Recent journeys"></nav>
+      <div class="sidebar-bottom">
+        <div class="sidebar-note"><span data-icon="sun"></span><p>Good trips start with<br/>a little curiosity.</p></div>
+        <button class="connection-card" id="connection-open"><span class="connection-orb" data-connection-dot></span><span><strong data-connection-label>Checking connection</strong><small>Connection settings</small></span><span data-icon="settings"></span></button>
+        <div class="sidebar-footer">Made for the way you travel.</div>
+      </div>
+    </aside>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="topbar-left"><button class="icon-button mobile-menu" id="menu-toggle" aria-label="Open workspace menu" aria-expanded="false" aria-controls="sidebar"><span data-icon="menu"></span></button><span class="mobile-brand">roamio.</span><span class="breadcrumb">Your next chapter <span>/</span> <strong>Travel planner</strong></span></div>
+        <button class="status-pill" id="top-connection"><span class="connection-orb" data-connection-dot></span><span data-connection-label>Checking connection</span></button>
+      </header>
+      <main id="main" tabindex="-1">
+        <section id="welcome" class="welcome">
+          <div class="welcome-greeting"><p id="greeting">Hello, traveler.</p><button id="name-open" class="text-button" aria-label="Change your name"><span data-icon="user"></span><span>Your name</span></button></div>
+          <div class="hero">
+            <div class="hero-copy"><div class="eyebrow"><span></span> YOUR THOUGHTFUL TRAVEL COMPANION</div><h1>Less planning.<br/>More <em>possibility.</em></h1><p>A weekend away or a whole new adventure.<br class="desktop-break"/> Let’s make it feel like <em>you.</em></p><div class="hero-details"><span><span data-icon="wallet"></span> Your budget</span><span><span data-icon="leaf"></span> Your pace</span><span><span data-icon="heart"></span> Your preferences</span></div></div>
+            <figure class="hero-photo"><img src="./coastline.png" alt="A winding coastal path above a quiet teal sea in golden evening light" fetchpriority="high"/><div class="photo-shade"></div><figcaption><span class="photo-kicker">A LITTLE INSPIRATION</span><span>Take the scenic route.</span></figcaption><span class="photo-stamp" aria-hidden="true"><span data-icon="compass"></span> ROAM<br/>A LITTLE</span></figure>
+          </div>
+          <div class="planner-intro"><div><h2>Where shall we begin?</h2><p>Tell me what you have in mind. We’ll work out the details.</p></div><span class="small-label">YOUR JOURNEY, YOUR WAY</span></div>
+        </section>
+        <section class="conversation" id="conversation" hidden aria-label="Your conversation">
+          <div class="conversation-heading"><div><span class="eyebrow">YOUR JOURNEY</span><h1 id="conversation-title">Let’s make a plan.</h1></div><button class="text-button" id="export-chat"><span data-icon="download"></span> Save conversation</button></div>
+          <div class="context-note"><span data-icon="info"></span> Include the details Roamio needs in each request. Previous messages are saved here for you, but aren’t automatically sent again.</div>
+          <div id="messages"></div>
+        </section>
+        <div id="composer-area" class="composer-area">
+          <form id="request-form" class="composer">
+            <label for="request" class="sr-only">Your travel request</label>
+            <textarea id="request" name="message" rows="3" maxlength="12000" placeholder="A relaxed weekend in Boston, a budget to work with, a place you’ve always wanted to see…" required></textarea>
+            <div class="composer-bottom"><span class="composer-hint"><span data-icon="sparkles"></span> Start with a place, a budget, or just an idea.</span><button class="send-button" type="submit" id="send-button"><span>Let’s plan</span><span data-icon="sparkles"></span></button></div>
+          </form>
+          <div class="composer-footnote"><span><span data-icon="lock"></span> Chats stay in this browser. Requests are sent to Roamio’s server.</span><span class="keyboard-hint">Enter to send · Shift + Enter for a new line</span></div>
+          <div class="offline-notice" id="offline-notice" hidden><span data-icon="info"></span><span>Roamio is resting. Reconnect the travel server to start planning.</span><button id="offline-connect" class="text-button">Connect</button></div>
+        </div>
+        <section class="starters" id="starters" aria-labelledby="starters-title"><div class="starters-heading"><h2 id="starters-title">A little inspiration to get you going</h2><span>TRY A STARTING POINT</span></div><div class="starter-grid">
+          <button class="starter-card" data-prompt="budget"><span class="starter-icon sage" data-icon="wallet"></span><strong>Make the most of my budget</strong><p>Turn a travel budget into daily spending limits.</p><span class="starter-tag">BUDGET, SORTED</span></button>
+          <button class="starter-card" data-prompt="trip"><span class="starter-icon sand" data-icon="map"></span><strong>Find my kind of getaway</strong><p>A slower pace, a few museums, room to wander.</p><span class="starter-tag">A PLAN THAT FITS</span></button>
+          <button class="starter-card" data-prompt="weather"><span class="starter-icon blue" data-icon="cloud"></span><strong>Plan around the weather</strong><p>Check the forecast before heading outdoors.</p><span class="starter-tag">READY FOR ANYTHING</span></button>
+        </div></section>
+        <footer class="main-footer"><span class="footer-wordmark">roamio.</span><p>Thoughtful plans. Memorable journeys.</p><button class="text-button" id="about-open">About Roamio</button></footer>
+      </main>
+    </div>
+    <dialog id="name-dialog" aria-labelledby="name-title"><form id="name-form"><div class="dialog-top"><img class="name-compass" src="./favicon.svg" width="48" height="48" alt=""/><span class="welcome-wordmark">roamio.</span></div><span class="eyebrow">BEFORE WE WANDER</span><h2 id="name-title">What should we call you?</h2><p>Every good journey starts with a hello.<br/>Let’s make this little corner of the world yours.</p><label for="visitor-name">Your first name</label><input id="visitor-name" type="text" maxlength="40" autocomplete="given-name" placeholder="e.g. Abhay" required/><p class="field-help">Saved only in this browser. No account needed.</p><div class="dialog-actions"><button type="button" class="text-button" id="skip-name">Maybe later</button><button class="primary-button" type="submit">Let’s explore</button></div></form></dialog>
+    <dialog id="connection-dialog" aria-labelledby="connection-title"><form id="connection-form"><div class="dialog-top"><span class="dialog-icon" data-icon="link"></span><button type="button" class="icon-button" data-close-dialog aria-label="Close connection settings"><span data-icon="x"></span></button></div><span class="eyebrow">KEEP THE JOURNEY GOING</span><h2 id="connection-title">Connect to Roamio</h2><p>The travel server runs in Colab. If it has restarted, paste its new public Gradio link here.</p><label for="backend-url">Public Gradio link</label><input id="backend-url" type="url" placeholder="https://your-app.gradio.live" required autocomplete="off" spellcheck="false"/><p class="field-help">Use an HTTPS gradio.live or hf.space URL. No API keys needed here.</p><div class="dialog-error" id="connection-error" role="alert" hidden></div><div class="dialog-actions"><button type="button" class="text-button" id="default-connection">Use website default</button><button class="primary-button" id="connect-button" type="submit">Connect</button></div><p class="dialog-footnote">This setting applies to this browser only. The Colab session must stay running to answer requests.</p></form></dialog>
+    <dialog id="guide-dialog" aria-labelledby="guide-title"><div class="dialog-top"><span class="dialog-icon" data-icon="compass"></span><button class="icon-button" data-close-dialog aria-label="Close guide"><span data-icon="x"></span></button></div><span class="eyebrow">MEET YOUR TRAVEL COMPANION</span><h2 id="guide-title">A good trip starts here.</h2><p>Roamio is an AI travel planning project by Abhayraj Singh. It brings together trip planning, budget calculations, weather, and travel research.</p><div class="guide-item"><span data-icon="map"></span><div><h3>Give your trip some shape</h3><p>Share your destination, dates, travelers, budget and currency. Missing a detail? Roamio can help you work it out.</p></div></div><div class="guide-item"><span data-icon="heart"></span><div><h3>Make it personal</h3><p>Ask Roamio to remember a preference during this visit. A new journey or a refreshed page starts a new server session. Saved chats are a local record, not persistent agent memory.</p></div></div><div class="guide-item"><span data-icon="clock"></span><div><h3>Leave a little time</h3><p>Planning can take a few minutes. You’ll see a waiting indicator while the server works. Check travel details and prices with official sources before booking.</p></div></div><p class="dialog-footnote">Your messages are sent to the connected server and its AI provider. Chat history is stored on this device. The coastal image is AI-generated inspiration, not a destination recommendation.</p></dialog>
+    <dialog id="clear-dialog" aria-labelledby="clear-title"><h2 id="clear-title">Clear saved journeys?</h2><p>This removes all conversation history from this browser. It does not delete memories already saved on the server.</p><div class="dialog-actions"><button class="text-button" data-close-dialog>Keep journeys</button><button class="primary-button" id="confirm-clear">Clear history</button></div></dialog>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
